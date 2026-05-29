@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="LuxeLocs shop — premium hair accessories & products available to order. Delivered to your door in Lae, PNG."/>
+<meta property="og:title"       content="Shop — LuxeLocs"/>
+<meta property="og:description" content="Premium hair accessories and loc products available to order from LuxeLocs, Lae PNG."/>
+<meta property="og:image"       content="/images/logo.png"/>
+<meta property="og:url"         content="https://yourdomain.com/shop"/>
+<meta property="og:type"        content="website"/>
+<meta name="twitter:card"       content="summary_large_image"/>
+<meta name="twitter:title"      content="Shop — LuxeLocs"/>
+<meta name="twitter:description" content="Hair accessories & loc products from LuxeLocs, Lae PNG."/>
+<meta name="twitter:image"      content="/images/logo.png"/>
+  <title>LuxeLocs — Shop</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="icon" type="image/png" href="/images/logo.png"/>
+  <style>
+    .shop-hero {
+      background: radial-gradient(ellipse at center, #3a2a00 0%, #1a1200 40%, #0a0a0a 100%);
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+
+    .shop-hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; }
+    .shop-hero h1 span { color: #c9a84c; }
+    .shop-hero p { color: #aaa; font-size: 1rem; }
+
+    .shop-section { padding: 60px 0; background: #0a0a0a; }
+
+    .category-filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 99px;
+      border: 1px solid #2a2a2a;
+      background: transparent;
+      color: #888;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #c9a84c;
+      border-color: #c9a84c;
+      color: #000;
+      font-weight: 600;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.15);
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #1a1a1a;
+      display: block;
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .product-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c9a84c;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #c9a84c;
+    }
+
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-buy:hover { background: #1da851; }
+
+    .btn-buy svg {
+      width: 16px; height: 16px;
+      fill: #fff; flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #555;
+      grid-column: 1/-1;
+    }
+
+    .empty-state p { margin-top: 12px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo">
+        <img src="/images/logo.png" alt="LuxeLocs" class="nav-logo-img"/>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/shop" class="active">Shop</a></li>
+        <li><a href="/book">Book Now</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Shop Hero ── -->
+  <div class="shop-hero">
+    <div class="container">
+      <h1>Our <span>Shop</span></h1>
+      <p>Premium hair accessories & products — delivered to your door</p>
+    </div>
+  </div>
+
+  <!-- ── Products ── -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="category-filter" id="categoryFilter">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="empty-state">
+          <div style="font-size:2.5rem;">🛍️</div>
+          <p>Loading products...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/images/logo.png" alt="LuxeLocs" style="height:60px;width:auto;margin-bottom:12px;"/>
+          <p>Luxury Locs. Timeless Style.<br/>Confident You.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/book">Book Now</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>
+            📍 4-Mile, Lae, PNG<br/>
+            📞 +675 8245 0099<br/>
+            🕐 Mon–Sat: 9AM – 6PM<br/>
+            📅 Sun: By appointment
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> LuxeLocs. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    const WHATSAPP = 'https://wa.me/67582450099';
+    let allProducts = [];
+    let activeCategory = 'all';
+
+    function whatsappLink(productName, price) {
+      const msg = `Hello LuxeLocs, I'm interested in buying *${productName}* (K${price}). Is it available?`;
+      return `${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      if (!products.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2.5rem;">🛍️</div>
+            <p>No products available yet. Check back soon!</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = products.map(p => `
+        <div class="product-card">
+          ${p.image_filename
+            ? `<img class="product-img" src="/uploads/${p.image_filename}" alt="${p.name}"/>`
+            : `<div class="product-img-placeholder">🛍️</div>`}
+          <div class="product-body">
+            <div class="product-category">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            ${p.description ? `<div class="product-desc">${p.description}</div>` : ''}
+            <div class="product-footer">
+              <div class="product-price">K${p.price}</div>
+              ${p.in_stock
+                ? `<a href="${whatsappLink(p.name, p.price)}" target="_blank" class="btn-buy">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Buy Now
+                  </a>`
+                : `<span style="
+                    display:inline-flex;
+                    align-items:center;
+                    background:#1a1a1a;
+                    color:#666;
+                    font-weight:700;
+                    font-size:0.8rem;
+                    padding:10px 16px;
+                    border-radius:8px;
+                    border:1px solid #2a2a2a;
+                    white-space:nowrap;">
+                    Out of Stock
+                  </span>`}
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filtered = cat === 'all' ? allProducts : allProducts.filter(p => p.category === cat);
+      renderProducts(filtered);
+    }
+
+    async function loadProducts() {
+      try {
+        const res  = await fetch('/api/products/active');
+        allProducts = await res.json();
+
+        // Build category filters
+        const categories = [...new Set(allProducts.map(p => p.category))];
+        const filter = document.getElementById('categoryFilter');
+        filter.innerHTML = `<button class="filter-btn active" onclick="filterCategory('all', this)">All</button>`;
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-btn';
+          btn.textContent = cat;
+          btn.onclick = function() { filterCategory(cat, this); };
+          filter.appendChild(btn);
+        });
+
+        renderProducts(allProducts);
+      } catch(e) {
+        console.error('Products error:', e);
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

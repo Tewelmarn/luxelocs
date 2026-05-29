@@ -1,0 +1,7 @@
+node_modules/
+.env
+database/luxelocs.db
+database/luxelocs.db-shm
+database/luxelocs.db-wal
+public/uploads/*
+!public/uploads/.gitkeep

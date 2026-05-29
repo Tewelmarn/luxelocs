@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="LuxeLocs — Professional dreadlock installations & maintenance at our home-based studio in 4-Mile, Lae, Papua New Guinea. Book via WhatsApp today."/>
+<meta property="og:title"       content="LuxeLocs — Luxury Locs. Timeless Style."/>
+<meta property="og:description" content="Professional dreadlock installations & maintenance in Lae, PNG. Permanent locs, starter locs, braids, weaves & more."/>
+<meta property="og:image"       content="/images/logo.png"/>
+<meta property="og:url"         content="https://yourdomain.com/"/>
+<meta property="og:type"        content="website"/>
+<meta name="twitter:card"       content="summary_large_image"/>
+<meta name="twitter:title"      content="LuxeLocs — Luxury Locs. Timeless Style."/>
+<meta name="twitter:description" content="Professional dreadlock installations & maintenance in Lae, PNG."/>
+<meta name="twitter:image"      content="/images/logo.png"/>
+  <link rel="icon" type="image/png" href="/images/logo.png"/>
+  <title>LuxeLocs — Admin Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #c9a84c;
+      --gold-dk: #b8963e;
+      --bg:      #0a0a0a;
+      --surface: #111111;
+      --surface2:#1a1a1a;
+      --border:  #2a2a2a;
+      --text:    #ffffff;
+      --muted:   #888888;
+      --danger:  #e74c3c;
+      --success: #2ecc71;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo span { color: var(--gold); }
+
+    .sidebar-label {
+      padding: 20px 24px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: var(--text);
+      background: var(--surface2);
+      border-left-color: var(--gold);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .sidebar-footer a:hover { color: var(--danger); }
+
+    /* ── Main ── */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 32px;
+      max-width: calc(100vw - 240px);
+    }
+
+    .page-header { margin-bottom: 32px; }
+    .page-header h1 { font-size: 1.6rem; font-weight: 700; }
+    .page-header p  { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+
+    /* ── Stats ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ── Sections ── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-header h2 { font-size: 1.1rem; font-weight: 600; }
+
+    /* ── Table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface2); }
+
+    /* ── Buttons ── */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-gold   { background: var(--gold);    color: #000; }
+    .btn-gold:hover   { background: var(--gold-dk); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.775rem; }
+
+    /* ── Form ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    label {
+      font-size: 0.775rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-active   { background: #0d2e1a; color: var(--success); }
+    .badge-inactive { background: #2a1a1a; color: #e74c3c; }
+
+    /* ── Alert ── */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert-success { background: #0d2e1a; color: var(--success); border: 1px solid #1a5c34; }
+    .alert-error   { background: #2a0a0a; color: #ff6b6b;        border: 1px solid #5a1a1a; }
+
+    /* ── Gallery grid ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      aspect-ratio: 1;
+    }
+
+    .gallery-item img, .gallery-item video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── Upload area ── */
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .upload-area:hover { border-color: var(--gold); }
+    .upload-area p { color: var(--muted); font-size: 0.875rem; margin-top: 8px; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .modal h3 { margin-bottom: 20px; font-size: 1.1rem; }
+
+    .modal-footer {
+      display: flex; gap: 12px; justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.825rem;
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ── Testimonial / Announcement preview cards ── */
+    .preview-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .preview-card-body { flex: 1; }
+    .preview-card-body h4 { font-size: 0.9rem; margin-bottom: 4px; color: var(--text); }
+    .preview-card-body p  { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    .preview-card-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .preview-card-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="/images/logo.png" alt="LuxeLocs" style="height:48px; width:auto;"/>
+    </div>
+    <div class="sidebar-label">Menu</div>
+    <nav>
+      <a href="#" class="active" onclick="showSection('overview', this)">📊 Overview</a>
+      <a href="#" onclick="showSection('services', this)">✂️ Services</a>
+      <a href="#" onclick="showSection('gallery', this)">🖼️ Gallery</a>
+      <a href="#" onclick="showSection('announcements', this)">📢 Announcements</a>
+      <a href="#" onclick="showSection('testimonials', this)">⭐ Testimonials</a>
+      <a href="#" onclick="showSection('products', this)">🛍️ Products</a>
+      <a href="#" onclick="showSection('content', this)">✏️ Site Content</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank">← View Website</a>
+      <a href="/admin/logout">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ══ OVERVIEW ══ -->
+    <div class="section active" id="section-overview">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Welcome back, Admin. Here's a quick overview.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Services</div>
+          <div class="stat-value" id="statServices">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Gallery Images</div>
+          <div class="stat-value" id="statGallery">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Announcements</div>
+          <div class="stat-value" id="statAnnouncements">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Testimonials</div>
+          <div class="stat-value" id="statTestimonials">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Products</div>
+          <div class="stat-value" id="statProducts">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Content Items</div>
+          <div class="stat-value" id="statContent">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Quick Links</h2></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="showSection('services',      document.querySelector('[onclick*=services]'))">Manage Services</button>
+          <button class="btn btn-gold" onclick="showSection('products',      document.querySelector('[onclick*=products]'))">Manage Products</button>
+          <button class="btn btn-gold" onclick="showSection('gallery',       document.querySelector('[onclick*=gallery]'))">Upload Images</button>
+          <button class="btn btn-gold" onclick="showSection('announcements', document.querySelector('[onclick*=announcements]'))">Post Announcement</button>
+          <button class="btn btn-gold" onclick="showSection('testimonials',  document.querySelector('[onclick*=testimonials]'))">Add Testimonial</button>
+          <button class="btn btn-gold" onclick="showSection('content',       document.querySelector('[onclick*=content]'))">Edit Content</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SERVICES ══ -->
+    <div class="section" id="section-services">
+      <div class="page-header">
+        <h1>Services</h1>
+        <p>Add, edit, or remove services and pricing.</p>
+      </div>
+
+      <div class="alert alert-success" id="svcAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>Add New Service</h2></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="svcCategorySelect" onchange="handleCategorySelect()">
+              <option value="">— Select a category —</option>
+              <option value="__new__">+ Create new category</option>
+            </select>
+            <input type="text" id="svcCategoryNew" placeholder="Type new category name..." style="display:none; margin-top:8px;"/>
+          </div>
+          <div class="form-group">
+            <label>Service Name</label>
+            <input type="text" id="svcName" placeholder="e.g. Loc Installation"/>
+          </div>
+          <div class="form-group">
+            <label>Min Price (K)</label>
+            <input type="number" id="svcMin" placeholder="e.g. 400"/>
+          </div>
+          <div class="form-group">
+            <label>Max Price (K) — optional</label>
+            <input type="number" id="svcMax" placeholder="e.g. 450"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addService()">+ Add Service</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>All Services</h2></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th><th>Service</th><th>Price</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTable">
+              <tr><td colspan="5" style="color:var(--muted);text-align:center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ GALLERY ══ -->
+    <div class="section" id="section-gallery">
+      <div class="page-header">
+        <h1>Gallery</h1>
+        <p>Create sections and upload photos or videos into each one.</p>
+      </div>
+
+      <div class="alert alert-success" id="galAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>Create New Section</h2></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Section Name</label>
+            <input type="text" id="secName" placeholder="e.g. Permanent Locs"/>
+          </div>
+          <div class="form-group">
+            <label>Description (optional)</label>
+            <input type="text" id="secDesc" placeholder="e.g. Loc installations and maintenance"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="createSection()">+ Create Section</button>
+      </div>
+
+      <div id="sectionsList"></div>
+    </div>
+
+    <!-- ══ ANNOUNCEMENTS ══ -->
+    <div class="section" id="section-announcements">
+      <div class="page-header">
+        <h1>Announcements</h1>
+        <p>Post updates, promotions, or news to the homepage.</p>
+      </div>
+
+      <div class="alert" id="annAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>Post New Announcement</h2></div>
+        <div class="form-grid">
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Title *</label>
+            <input type="text" id="annTitle" placeholder="e.g. School Holiday Special — 20% Off All Services"/>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Body (optional)</label>
+            <textarea id="annBody" rows="3" placeholder="More details about the announcement..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image or Video (optional)</label>
+            <input type="file" id="annFile" accept="image/*,video/*"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addAnnouncement()">📢 Post Announcement</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>All Announcements</h2></div>
+        <div id="announcementsList">
+          <p style="color:var(--muted);">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <div class="section" id="section-testimonials">
+      <div class="page-header">
+        <h1>Testimonials</h1>
+        <p>Add and manage client reviews shown on the homepage.</p>
+      </div>
+
+      <div class="alert" id="testAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>Add New Testimonial</h2></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Client Name *</label>
+            <input type="text" id="testName" placeholder="e.g. Maria Kila"/>
+          </div>
+          <div class="form-group">
+            <label>Photo or Video (optional)</label>
+            <input type="file" id="testFile" accept="image/*,video/*"/>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Review Text *</label>
+            <textarea id="testText" rows="3" placeholder="What did the client say?"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addTestimonial()">⭐ Add Testimonial</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>All Testimonials</h2></div>
+        <div id="testimonialsList">
+          <p style="color:var(--muted);">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PRODUCTS ══ -->
+    <div class="section" id="section-products">
+      <div class="page-header">
+        <h1>Products</h1>
+        <p>Add and manage hair accessories and items for sale.</p>
+      </div>
+
+      <div class="alert" id="prodAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>Add New Product</h2></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Category *</label>
+            <input type="text" id="prodCategory" placeholder="e.g. Hair Accessories"/>
+          </div>
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" placeholder="e.g. Gold Loc Beads"/>
+          </div>
+          <div class="form-group">
+            <label>Price (K) *</label>
+            <input type="number" id="prodPrice" placeholder="e.g. 25"/>
+          </div>
+          <div class="form-group">
+            <label>Photo (optional)</label>
+            <input type="file" id="prodFile" accept="image/*"/>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Description (optional)</label>
+            <textarea id="prodDesc" rows="2" placeholder="Brief description of the product..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addProduct()">🛍️ Add Product</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>All Products</h2></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th><th>Category</th><th>Name</th><th>Price</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <tr><td colspan="6" style="color:var(--muted);text-align:center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SITE CONTENT ══ -->
+    <div class="section" id="section-content">
+      <div class="page-header">
+        <h1>Site Content</h1>
+        <p>Edit text and visual settings for the public website.</p>
+      </div>
+
+      <div class="alert" id="contentAlert"></div>
+
+      <div class="card">
+        <div class="card-header"><h2>🖼️ Hero Background</h2></div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label>Background Type</label>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:0.875rem;">
+              <input type="radio" name="heroBgType" value="gradient" id="bgTypeGradient" onchange="updateHeroBgPreview()"/>
+              Dark Gold Gradient (default)
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:0.875rem;">
+              <input type="radio" name="heroBgType" value="image" id="bgTypeImage" onchange="updateHeroBgPreview()"/>
+              Custom Image
+            </label>
+          </div>
+        </div>
+
+        <div id="heroBgImagePanel" style="display:none;">
+          <div class="form-group" style="margin-bottom:16px;">
+            <label>Upload Background Image</label>
+            <input type="file" id="heroBgFile" accept="image/*" onchange="previewHeroBg(this)"/>
+            <p style="color:var(--muted);font-size:0.75rem;margin-top:6px;">JPG, PNG, WEBP recommended. Min 1920×600px for best results.</p>
+          </div>
+          <div id="heroBgPreview" style="margin-bottom:16px;display:none;">
+            <img id="heroBgPreviewImg" src="" alt="Preview"
+                 style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--border);"/>
+            <p style="color:var(--muted);font-size:0.75rem;margin-top:6px;">Preview of hero background</p>
+          </div>
+          <button class="btn btn-gold" onclick="uploadHeroBg()">Upload & Apply Background</button>
+        </div>
+
+        <div id="heroBgCurrentPanel" style="margin-top:16px;display:none;">
+          <p style="color:var(--muted);font-size:0.8rem;margin-bottom:8px;">Current background image:</p>
+          <img id="heroBgCurrent" src="" alt="Current hero background"
+               style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--border);"/>
+          <button class="btn btn-danger btn-sm" style="margin-top:10px;" onclick="resetHeroBg()">Reset to Gradient</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>✏️ Text Content</h2></div>
+        <div id="contentForm">
+          <p style="color:var(--muted);">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Edit Service Modal ── -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>Edit Service</h3>
+      <input type="hidden" id="editId"/>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="editCategory"/>
+        </div>
+        <div class="form-group">
+          <label>Service Name</label>
+          <input type="text" id="editName"/>
+        </div>
+        <div class="form-group">
+          <label>Min Price (K)</label>
+          <input type="number" id="editMin"/>
+        </div>
+        <div class="form-group">
+          <label>Max Price (K)</label>
+          <input type="number" id="editMax"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-gold" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Edit Announcement Modal ── -->
+  <div class="modal-overlay" id="editAnnModal">
+    <div class="modal">
+      <h3>Edit Announcement</h3>
+      <input type="hidden" id="editAnnId"/>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label>Title *</label>
+        <input type="text" id="editAnnTitle"/>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label>Body</label>
+        <textarea id="editAnnBody" rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('editAnnModal')">Cancel</button>
+        <button class="btn btn-gold" onclick="saveEditAnnouncement()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Edit Product Modal ── -->
+  <div class="modal-overlay" id="editProdModal">
+    <div class="modal">
+      <h3>Edit Product</h3>
+      <input type="hidden" id="editProdId"/>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="editProdCategory"/>
+        </div>
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="editProdName"/>
+        </div>
+        <div class="form-group">
+          <label>Price (K)</label>
+          <input type="number" id="editProdPrice"/>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+        <label>Description</label>
+        <textarea id="editProdDesc" rows="2"></textarea>
+      </div>
+      <div class="form-group" style="grid-column:1/-1;">
+        <label>Replace Photo (optional)</label>
+        <input type="file" id="editProdFile" accept="image/*"/>
+        <p style="color:var(--muted);font-size:0.75rem;margin-top:4px;">Leave empty to keep existing photo</p>
+      </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('editProdModal')">Cancel</button>
+        <button class="btn btn-gold" onclick="saveEditProduct()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════
+    // NAVIGATION
+    // ══════════════════════════════════════════
+    function showSection(name, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+      if (el) el.classList.add('active');
+      if (name === 'overview')      loadStats();
+      if (name === 'services')      loadServices();
+      if (name === 'gallery')       loadGallery();
+      if (name === 'announcements') loadAnnouncements();
+      if (name === 'testimonials')  loadTestimonials();
+      if (name === 'content')       loadContent();
+      if (name === 'products')      loadProducts();
+    }
+
+    // ══════════════════════════════════════════
+    // STATS
+    // ══════════════════════════════════════════
+    async function loadStats() {
+      try {
+        const [svc, gal, ann, test, prod, cnt] = await Promise.all([
+          fetch('/api/services').then(r => r.json()),
+          fetch('/api/gallery').then(r => r.json()),
+          fetch('/api/announcements').then(r => r.json()),
+          fetch('/api/testimonials').then(r => r.json()),
+          fetch('/api/products').then(r => r.json()),
+          fetch('/api/content').then(r => r.json()),
+        ]);
+        document.getElementById('statServices').textContent      = svc.length;
+        document.getElementById('statGallery').textContent       = gal.length;
+        document.getElementById('statAnnouncements').textContent = ann.length;
+        document.getElementById('statTestimonials').textContent  = test.length;
+        document.getElementById('statProducts').textContent      = prod.length;
+        document.getElementById('statContent').textContent       = cnt.length;
+      } catch(e) { console.error(e); }
+    }
+
+    // ══════════════════════════════════════════
+    // SERVICES
+    // ══════════════════════════════════════════
+    async function loadCategories() {
+      const res  = await fetch('/api/services');
+      const data = await res.json();
+      const seen = new Set();
+      const cats = [];
+      data.forEach(s => { if (!seen.has(s.category)) { seen.add(s.category); cats.push(s.category); } });
+      const select = document.getElementById('svcCategorySelect');
+      if (!select) return;
+      select.innerHTML = `<option value="">— Select a category —</option>`;
+      cats.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat; opt.textContent = cat;
+        select.appendChild(opt);
+      });
+      select.innerHTML += `<option value="__new__">+ Create new category</option>`;
+    }
+
+    function handleCategorySelect() {
+      const select   = document.getElementById('svcCategorySelect');
+      const newInput = document.getElementById('svcCategoryNew');
+      if (select.value === '__new__') {
+        newInput.style.display = 'block'; newInput.focus();
+      } else {
+        newInput.style.display = 'none'; newInput.value = '';
+      }
+    }
+
+    function getSelectedCategory() {
+      const select = document.getElementById('svcCategorySelect');
+      return select.value === '__new__'
+        ? document.getElementById('svcCategoryNew').value.trim()
+        : select.value;
+    }
+
+    async function loadServices() {
+      const tbody = document.getElementById('servicesTable');
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">Loading...</td></tr>';
+      const res  = await fetch('/api/services');
+      const data = await res.json();
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">No services yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(s => `
+        <tr>
+          <td>${s.category}</td>
+          <td>${s.name}</td>
+          <td>${formatPrice(s.price_min, s.price_max)}</td>
+          <td><span class="badge ${s.is_active ? 'badge-active' : 'badge-inactive'}">${s.is_active ? 'Active' : 'Inactive'}</span></td>
+          <td>
+            <button class="btn btn-sm btn-gold" onclick="openEdit(${s.id},'${esc(s.category)}','${esc(s.name)}',${s.price_min},${s.price_max||''})">Edit</button>
+            <button class="btn btn-sm ${s.is_active ? 'btn-danger' : 'btn-gold'}" style="margin-left:4px;" onclick="toggleService(${s.id})">${s.is_active ? 'Deactivate' : 'Activate'}</button>
+            <button class="btn btn-sm btn-danger" style="margin-left:4px;" onclick="deleteService(${s.id})">Delete</button>
+          </td>
+        </tr>`).join('');
+      loadCategories();
+    }
+
+    function formatPrice(min, max) { return max ? `K${min} – K${max}` : `K${min}`; }
+    function esc(str) { return String(str).replace(/'/g, "\\'"); }
+
+    async function addService() {
+      const category  = getSelectedCategory();
+      const name      = document.getElementById('svcName').value.trim();
+      const price_min = document.getElementById('svcMin').value;
+      const price_max = document.getElementById('svcMax').value;
+      if (!category || !name || !price_min) {
+        showAlert('svcAlert', 'Please fill in Category, Name and Min Price.', 'error'); return;
+      }
+      const res = await fetch('/api/services', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category, name, price_min: +price_min, price_max: price_max ? +price_max : null })
+      });
+      if (res.ok) {
+        showAlert('svcAlert', 'Service added!', 'success');
+        document.getElementById('svcName').value = '';
+        document.getElementById('svcMin').value  = '';
+        document.getElementById('svcMax').value  = '';
+        loadServices();
+      } else { showAlert('svcAlert', 'Failed to add service.', 'error'); }
+    }
+
+    async function toggleService(id) {
+      const res = await fetch(`/api/services/${id}/toggle`, { method: 'PATCH' });
+      if (res.ok) { showAlert('svcAlert', 'Service status updated.', 'success'); loadServices(); }
+    }
+
+    function openEdit(id, category, name, min, max) {
+      document.getElementById('editId').value       = id;
+      document.getElementById('editCategory').value = category;
+      document.getElementById('editName').value     = name;
+      document.getElementById('editMin').value      = min;
+      document.getElementById('editMax').value      = max || '';
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId || 'editModal').classList.remove('open');
+    }
+
+    async function saveEdit() {
+      const id        = document.getElementById('editId').value;
+      const category  = document.getElementById('editCategory').value.trim();
+      const name      = document.getElementById('editName').value.trim();
+      const price_min = document.getElementById('editMin').value;
+      const price_max = document.getElementById('editMax').value;
+      const res = await fetch(`/api/services/${id}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category, name, price_min: +price_min, price_max: price_max ? +price_max : null })
+      });
+      if (res.ok) { closeModal(); showAlert('svcAlert', 'Service updated!', 'success'); loadServices(); }
+    }
+
+    async function deleteService(id) {
+      if (!confirm('Delete this service? This cannot be undone.')) return;
+      const res = await fetch(`/api/services/${id}`, { method: 'DELETE' });
+      if (res.ok) { showAlert('svcAlert', 'Service deleted.', 'success'); loadServices(); }
+    }
+
+    // ══════════════════════════════════════════
+    // GALLERY
+    // ══════════════════════════════════════════
+    let selectedFile = null;
+
+    async function loadGallery() {
+      const res      = await fetch('/api/gallery/sections');
+      const sections = await res.json();
+      const list     = document.getElementById('sectionsList');
+      if (!sections.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:40px;">No sections yet. Create one above.</div>`;
+        return;
+      }
+      list.innerHTML = sections.map(sec => `
+        <div class="card" id="sec-${sec.id}">
+          <div class="card-header">
+            <div>
+              <h2>${sec.name}</h2>
+              ${sec.description ? `<p style="color:var(--muted);font-size:0.8rem;margin-top:4px;">${sec.description}</p>` : ''}
+              <span style="color:var(--muted);font-size:0.75rem;">${sec.media_count} item${sec.media_count !== 1 ? 's' : ''}</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-gold"  onclick="openUpload(${sec.id})">+ Upload</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(${sec.id},'${esc(sec.name)}')">Delete Section</button>
+            </div>
+          </div>
+          <div id="uploadPanel-${sec.id}" style="display:none;margin-bottom:20px;">
+            <div class="upload-area" onclick="document.getElementById('fileInput-${sec.id}').click()">
+              <div style="font-size:2rem;">📷🎥</div>
+              <p>Click to select a photo or video</p>
+              <p style="font-size:0.75rem;margin-top:4px;">JPG, PNG, WEBP, MP4, MOV — max 50MB</p>
+            </div>
+            <input type="file" id="fileInput-${sec.id}" accept="image/*,video/*" style="display:none" onchange="previewUpload(this,${sec.id})"/>
+            <div id="preview-${sec.id}" style="display:none;margin-top:16px;">
+              <div id="previewMedia-${sec.id}"></div>
+              <div class="form-group" style="margin:12px 0;">
+                <label>Caption (optional)</label>
+                <input type="text" id="caption-${sec.id}" placeholder="e.g. Goddess Locs installation"/>
+              </div>
+              <button class="btn btn-gold" onclick="uploadMedia(${sec.id})">Upload</button>
+              <button class="btn-ghost" style="margin-left:8px;" onclick="cancelUpload(${sec.id})">Cancel</button>
+            </div>
+          </div>
+          <div class="gallery-grid" id="mediaGrid-${sec.id}">
+            <p style="color:var(--muted);font-size:0.85rem;">Loading...</p>
+          </div>
+        </div>`).join('');
+      sections.forEach(sec => loadSectionMedia(sec.id));
+    }
+
+    async function loadSectionMedia(sectionId) {
+      const res  = await fetch(`/api/gallery/sections/${sectionId}/media`);
+      const data = await res.json();
+      const grid = document.getElementById('mediaGrid-' + sectionId);
+      if (!data.length) {
+        grid.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">No media yet.</p>';
+        return;
+      }
+      grid.innerHTML = data.map(item => `
+        <div class="gallery-item">
+          ${item.media_type === 'video'
+            ? `<video src="/uploads/${item.filename}" style="width:100%;height:100%;object-fit:cover;" muted playsinline></video>`
+            : `<img src="/uploads/${item.filename}" alt="${item.caption || ''}"/>`}
+          <div class="gallery-overlay">
+            <span style="color:#fff;font-size:0.7rem;text-align:center;padding:0 8px;">
+              ${item.caption || 'No caption'}<br/>
+              <span style="opacity:0.6;">${item.media_type}</span>
+            </span>
+            <button class="btn btn-sm btn-danger" onclick="deleteMedia(${item.id},${sectionId})">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openUpload(sectionId) {
+      document.querySelectorAll('[id^="uploadPanel-"]').forEach(p => p.style.display = 'none');
+      const panel = document.getElementById('uploadPanel-' + sectionId);
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function previewUpload(input, sectionId) {
+      const file = input.files[0];
+      if (!file) return;
+      selectedFile = file;
+      const previewBox   = document.getElementById('preview-' + sectionId);
+      const previewMedia = document.getElementById('previewMedia-' + sectionId);
+      if (file.type.startsWith('video/')) {
+        previewMedia.innerHTML = `<video src="${URL.createObjectURL(file)}" controls style="max-height:200px;border-radius:8px;margin-bottom:8px;"></video>`;
+      } else {
+        const reader = new FileReader();
+        reader.onload = e => { previewMedia.innerHTML = `<img src="${e.target.result}" style="max-height:200px;border-radius:8px;margin-bottom:8px;"/>`; };
+        reader.readAsDataURL(file);
+      }
+      previewBox.style.display = 'block';
+    }
+
+    function cancelUpload(sectionId) {
+      selectedFile = null;
+      document.getElementById('fileInput-' + sectionId).value = '';
+      document.getElementById('preview-'   + sectionId).style.display = 'none';
+      document.getElementById('caption-'   + sectionId).value = '';
+    }
+
+    async function uploadMedia(sectionId) {
+      if (!selectedFile) return;
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('caption', document.getElementById('caption-' + sectionId).value.trim());
+      showAlert('galAlert', 'Uploading...', 'success');
+      const res = await fetch(`/api/gallery/sections/${sectionId}/media`, { method: 'POST', body: formData });
+      if (res.ok) { showAlert('galAlert', 'Uploaded!', 'success'); cancelUpload(sectionId); loadGallery(); }
+      else { showAlert('galAlert', 'Upload failed.', 'error'); }
+    }
+
+    async function deleteMedia(mediaId, sectionId) {
+      if (!confirm('Delete this media?')) return;
+      const res = await fetch(`/api/gallery/media/${mediaId}`, { method: 'DELETE' });
+      if (res.ok) { showAlert('galAlert', 'Deleted.', 'success'); loadSectionMedia(sectionId); loadGallery(); }
+    }
+
+    async function createSection() {
+      const name = document.getElementById('secName').value.trim();
+      const desc = document.getElementById('secDesc').value.trim();
+      if (!name) { showAlert('galAlert', 'Please enter a section name.', 'error'); return; }
+      const res = await fetch('/api/gallery/sections', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, description: desc })
+      });
+      if (res.ok) {
+        showAlert('galAlert', `Section "${name}" created!`, 'success');
+        document.getElementById('secName').value = '';
+        document.getElementById('secDesc').value = '';
+        loadGallery();
+      } else {
+        const err = await res.json();
+        showAlert('galAlert', err.error || 'Failed.', 'error');
+      }
+    }
+
+    async function deleteSection(sectionId, name) {
+      if (!confirm(`Delete section "${name}" and ALL its media?`)) return;
+      const res = await fetch(`/api/gallery/sections/${sectionId}`, { method: 'DELETE' });
+      if (res.ok) { showAlert('galAlert', `Section "${name}" deleted.`, 'success'); loadGallery(); }
+    }
+
+    // ══════════════════════════════════════════
+    // ANNOUNCEMENTS
+    // ══════════════════════════════════════════
+    async function loadAnnouncements() {
+      const list = document.getElementById('announcementsList');
+      list.innerHTML = '<p style="color:var(--muted);">Loading...</p>';
+      const res  = await fetch('/api/announcements');
+      const data = await res.json();
+      if (!data.length) { list.innerHTML = '<p style="color:var(--muted);">No announcements yet.</p>'; return; }
+
+      list.innerHTML = data.map(a => `
+        <div class="preview-card">
+          <div class="preview-card-body">
+            <h4>${a.title}</h4>
+            ${a.body ? `<p>${a.body.length > 100 ? a.body.slice(0,100)+'…' : a.body}</p>` : ''}
+            <p style="font-size:0.75rem;color:#555;margin-top:6px;">${formatDate(a.created_at)}</p>
+          </div>
+          ${a.media_filename
+            ? a.media_type === 'video'
+              ? `<div class="preview-card-thumb" style="background:#000;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎥</div>`
+              : `<img class="preview-card-thumb" src="/uploads/${a.media_filename}" alt="" onerror="this.style.display='none'"/>`
+            : ''}
+          <div class="preview-card-actions">
+            <button class="btn btn-sm btn-gold"   onclick="openEditAnnouncement(${a.id}, '${esc(a.title)}', '${esc(a.body||'')}')">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteAnnouncement(${a.id})">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function addAnnouncement() {
+      const title = document.getElementById('annTitle').value.trim();
+      const body  = document.getElementById('annBody').value.trim();
+      const file  = document.getElementById('annFile').files[0];
+      if (!title) { showAlert('annAlert', 'Title is required.', 'error'); return; }
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('body',  body);
+      if (file) formData.append('file', file);
+      const res = await fetch('/api/announcements', { method: 'POST', body: formData });
+      if (res.ok) {
+        showAlert('annAlert', 'Announcement posted!', 'success');
+        document.getElementById('annTitle').value = '';
+        document.getElementById('annBody').value  = '';
+        document.getElementById('annFile').value  = '';
+        loadAnnouncements();
+      } else { showAlert('annAlert', 'Failed to post.', 'error'); }
+    }
+
+    function openEditAnnouncement(id, title, body) {
+      document.getElementById('editAnnId').value    = id;
+      document.getElementById('editAnnTitle').value = title;
+      document.getElementById('editAnnBody').value  = body;
+      document.getElementById('editAnnModal').classList.add('open');
+    }
+
+    async function saveEditAnnouncement() {
+      const id    = document.getElementById('editAnnId').value;
+      const title = document.getElementById('editAnnTitle').value.trim();
+      const body  = document.getElementById('editAnnBody').value.trim();
+      if (!title) { showAlert('annAlert', 'Title is required.', 'error'); return; }
+      const res = await fetch(`/api/announcements/${id}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, body })
+      });
+      if (res.ok) {
+        closeModal('editAnnModal');
+        showAlert('annAlert', 'Announcement updated!', 'success');
+        loadAnnouncements();
+      }
+    }
+
+    async function deleteAnnouncement(id) {
+      if (!confirm('Delete this announcement?')) return;
+      const res = await fetch(`/api/announcements/${id}`, { method: 'DELETE' });
+      if (res.ok) { showAlert('annAlert', 'Deleted.', 'success'); loadAnnouncements(); }
+    }
+
+    // ══════════════════════════════════════════
+    // TESTIMONIALS
+    // ══════════════════════════════════════════
+    async function loadTestimonials() {
+      const list = document.getElementById('testimonialsList');
+      list.innerHTML = '<p style="color:var(--muted);">Loading...</p>';
+      const res  = await fetch('/api/testimonials');
+      const data = await res.json();
+      if (!data.length) { list.innerHTML = '<p style="color:var(--muted);">No testimonials yet.</p>'; return; }
+
+      list.innerHTML = data.map(t => `
+        <div class="preview-card">
+          ${t.media_filename
+            ? t.media_type === 'video'
+              ? `<div class="preview-card-thumb" style="background:#000;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border-radius:8px;">🎥</div>`
+              : `<img class="preview-card-thumb" src="/uploads/${t.media_filename}" alt="" onerror="this.style.display='none'"/>`
+            : ''}
+          <div class="preview-card-body">
+            <h4>${t.client_name}</h4>
+            <p>${t.text.length > 120 ? t.text.slice(0,120)+'…' : t.text}</p>
+          </div>
+          <div class="preview-card-actions">
+            <span class="badge ${t.is_active ? 'badge-active' : 'badge-inactive'}">${t.is_active ? 'Visible' : 'Hidden'}</span>
+            <button class="btn btn-sm btn-gold"   onclick="toggleTestimonial(${t.id})">${t.is_active ? 'Hide' : 'Show'}</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteTestimonial(${t.id})">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function addTestimonial() {
+      const client_name = document.getElementById('testName').value.trim();
+      const text        = document.getElementById('testText').value.trim();
+      const file        = document.getElementById('testFile').files[0];
+      if (!client_name || !text) { showAlert('testAlert', 'Client name and review text are required.', 'error'); return; }
+      const formData = new FormData();
+      formData.append('client_name', client_name);
+      formData.append('text', text);
+      if (file) formData.append('file', file);
+      const res = await fetch('/api/testimonials', { method: 'POST', body: formData });
+      if (res.ok) {
+        showAlert('testAlert', 'Testimonial added!', 'success');
+        document.getElementById('testName').value = '';
+        document.getElementById('testText').value = '';
+        document.getElementById('testFile').value = '';
+        loadTestimonials();
+      } else { showAlert('testAlert', 'Failed to add.', 'error'); }
+    }
+
+    async function toggleTestimonial(id) {
+  const res = await fetch(`/api/testimonials/${id}/toggle`, { method: 'PATCH' });
+  if (res.ok) {
+    const data = await res.json();
+    showAlert('testAlert', `Testimonial ${data.is_active ? 'shown' : 'hidden'}.`, 'success');
+    loadTestimonials();
+  }
+}
+
+    // ══════════════════════════════════════════
+    // PRODUCTS
+    // ══════════════════════════════════════════
+    async function loadProducts() {
+      const tbody = document.getElementById('productsTable');
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;">Loading...</td></tr>';
+      const res  = await fetch('/api/products');
+      const data = await res.json();
+
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No products yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.map(p => `
+        <tr>
+          <td>
+            ${p.image_filename
+              ? `<img src="/uploads/${p.image_filename}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;"/>`
+              : `<div style="width:48px;height:48px;background:#1a1a1a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🛍️</div>`}
+          </td>
+          <td>${p.category}</td>
+          <td>
+            <strong>${p.name}</strong>
+            ${p.description ? `<br/><span style="color:var(--muted);font-size:0.78rem;">${p.description.slice(0,60)}${p.description.length>60?'…':''}</span>` : ''}
+          </td>
+          <td>K${p.price}</td>
+          <td>
+        <span class="badge ${p.is_active ? 'badge-active' : 'badge-inactive'}">${p.is_active ? 'Active' : 'Inactive'}</span>
+        ${!p.in_stock ? `<span class="badge badge-inactive" style="margin-left:4px;">Out of Stock</span>` : ''}
+      </td>
+          <td>
+        <button class="btn btn-sm btn-gold" onclick="openEditProduct(${p.id},'${esc(p.category)}','${esc(p.name)}',${p.price},'${esc(p.description||'')}')">Edit</button>
+        <button class="btn btn-sm ${p.is_active ? 'btn-danger' : 'btn-gold'}" style="margin-left:4px;" onclick="toggleProduct(${p.id})">${p.is_active ? 'Deactivate' : 'Activate'}</button>
+        <button class="btn btn-sm ${p.in_stock ? 'btn-danger' : 'btn-gold'}" style="margin-left:4px;" onclick="toggleStock(${p.id})">${p.in_stock ? 'Mark Out of Stock' : 'Mark In Stock'}</button>
+        <button class="btn btn-sm btn-danger" style="margin-left:4px;" onclick="deleteProduct(${p.id})">Delete</button>
+      </td>
+        </tr>`).join('');
+    }
+
+    async function addProduct() {
+      const category = document.getElementById('prodCategory').value.trim();
+      const name     = document.getElementById('prodName').value.trim();
+      const price    = document.getElementById('prodPrice').value;
+      const desc     = document.getElementById('prodDesc').value.trim();
+      const file     = document.getElementById('prodFile').files[0];
+
+      if (!category || !name || !price) {
+        showAlert('prodAlert', 'Category, name and price are required.', 'error'); return;
+      }
+
+      const formData = new FormData();
+      formData.append('category', category);
+      formData.append('name', name);
+      formData.append('price', price);
+      formData.append('description', desc);
+      if (file) formData.append('file', file);
+
+      const res = await fetch('/api/products', { method: 'POST', body: formData });
+      if (res.ok) {
+        showAlert('prodAlert', 'Product added!', 'success');
+        document.getElementById('prodCategory').value = '';
+        document.getElementById('prodName').value     = '';
+        document.getElementById('prodPrice').value    = '';
+        document.getElementById('prodDesc').value     = '';
+        document.getElementById('prodFile').value     = '';
+        loadProducts();
+      } else { showAlert('prodAlert', 'Failed to add product.', 'error'); }
+    }
+
+    async function toggleProduct(id) {
+      const res = await fetch(`/api/products/${id}/toggle`, { method: 'PATCH' });
+      if (res.ok) { showAlert('prodAlert', 'Product status updated.', 'success'); loadProducts(); }
+    }
+    async function toggleStock(id) {
+    const res = await fetch(`/api/products/${id}/stock`, { method: 'PATCH' });
+    if (res.ok) {
+        const data = await res.json();
+        showAlert('prodAlert', `Product marked ${data.in_stock ? 'in stock' : 'out of stock'}.`, 'success');
+        loadProducts();
+        }
+    }
+    async function deleteProduct(id) {
+      if (!confirm('Delete this product? This cannot be undone.')) return;
+      const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+      if (res.ok) { showAlert('prodAlert', 'Product deleted.', 'success'); loadProducts(); }
+    }
+
+    function openEditProduct(id, category, name, price, description) {
+      document.getElementById('editProdId').value       = id;
+      document.getElementById('editProdCategory').value = category;
+      document.getElementById('editProdName').value     = name;
+      document.getElementById('editProdPrice').value    = price;
+      document.getElementById('editProdDesc').value     = description;
+      document.getElementById('editProdModal').classList.add('open');
+    }
+
+    async function saveEditProduct() {
+  const id       = document.getElementById('editProdId').value;
+  const category = document.getElementById('editProdCategory').value.trim();
+  const name     = document.getElementById('editProdName').value.trim();
+  const price    = document.getElementById('editProdPrice').value;
+  const desc     = document.getElementById('editProdDesc').value.trim();
+  const file     = document.getElementById('editProdFile').files[0];
+
+  if (!category || !name || !price) {
+    showAlert('prodAlert', 'Category, name and price are required.', 'error'); return;
+  }
+
+  const formData = new FormData();
+  formData.append('category', category);
+  formData.append('name', name);
+  formData.append('price', price);
+  formData.append('description', desc);
+  if (file) formData.append('file', file);
+
+  const res = await fetch(`/api/products/${id}`, {
+    method: 'PUT',
+    body: formData
+  });
+
+  if (res.ok) {
+    closeModal('editProdModal');
+    showAlert('prodAlert', 'Product updated!', 'success');
+    loadProducts();
+  }
+}
+
+    // ══════════════════════════════════════════
+    // SITE CONTENT
+    // ══════════════════════════════════════════
+    let _contentData = [];
+
+    async function loadContent() {
+      const form = document.getElementById('contentForm');
+      const res  = await fetch('/api/content');
+      _contentData = await res.json();
+
+      const bgType  = _contentData.find(i => i.key === 'hero_bg_type')?.value || 'gradient';
+      const bgImage = _contentData.find(i => i.key === 'hero_bg_image')?.value || '';
+      document.getElementById(bgType === 'image' ? 'bgTypeImage' : 'bgTypeGradient').checked = true;
+      updateHeroBgPreview();
+
+      if (bgImage) {
+        document.getElementById('heroBgCurrentPanel').style.display = 'block';
+        document.getElementById('heroBgCurrent').src = '/uploads/' + bgImage;
+      }
+
+      const skip = ['hero_bg_type', 'hero_bg_image'];
+      form.innerHTML = _contentData
+        .filter(item => !skip.includes(item.key))
+        .map(item => `
+          <div class="form-group" style="margin-bottom:16px;">
+            <label>${item.key.replace(/_/g,' ')}</label>
+            <textarea id="content_${item.key}" rows="2">${item.value}</textarea>
+          </div>`)
+        .join('') + `<button class="btn btn-gold" onclick="saveContent()">Save All Changes</button>`;
+    }
+
+    function updateHeroBgPreview() {
+      const isImage = document.getElementById('bgTypeImage').checked;
+      document.getElementById('heroBgImagePanel').style.display = isImage ? 'block' : 'none';
+    }
+
+    function previewHeroBg(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('heroBgPreviewImg').src = e.target.result;
+        document.getElementById('heroBgPreview').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadHeroBg() {
+      const file = document.getElementById('heroBgFile').files[0];
+      if (!file) { showAlert('contentAlert', 'Please select an image first.', 'error'); return; }
+      const formData = new FormData();
+      formData.append('file', file);
+      showAlert('contentAlert', 'Uploading...', 'success');
+      const res = await fetch('/api/content/hero-bg', { method: 'POST', body: formData });
+      if (res.ok) {
+        showAlert('contentAlert', 'Hero background updated!', 'success');
+        loadContent();
+      } else {
+        const err = await res.json();
+        showAlert('contentAlert', err.error || 'Upload failed.', 'error');
+      }
+    }
+
+    async function resetHeroBg() {
+      if (!confirm('Reset hero background to gradient?')) return;
+      const updates = [
+        { key: 'hero_bg_type',  value: 'gradient' },
+        { key: 'hero_bg_image', value: '' }
+      ];
+      const res = await fetch('/api/content', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updates })
+      });
+      if (res.ok) { showAlert('contentAlert', 'Reset to gradient.', 'success'); loadContent(); }
+    }
+
+    async function saveContent() {
+      const skip    = ['hero_bg_type', 'hero_bg_image'];
+      const updates = _contentData
+        .filter(item => !skip.includes(item.key))
+        .map(item => ({
+          key:   item.key,
+          value: document.getElementById('content_' + item.key)?.value || item.value
+        }));
+      const res = await fetch('/api/content', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updates })
+      });
+      if (res.ok) showAlert('contentAlert', 'Content saved!', 'success');
+      else        showAlert('contentAlert', 'Save failed.', 'error');
+    }
+
+    // ══════════════════════════════════════════
+    // HELPERS
+    // ══════════════════════════════════════════
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `alert alert-${type} show`;
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function formatDate(d) {
+      return d ? new Date(d).toLocaleDateString('en-PG',{year:'numeric',month:'long',day:'numeric'}) : '';
+    }
+
+    loadStats();
+  </script>
+
+</body>
+</html>

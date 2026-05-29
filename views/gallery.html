@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — LuxeLocs</title>
+  <meta name="description" content="LuxeLocs gallery — real work, real clients, real results. Browse our dreadlock installations, braids, weaves & more."/>
+  <meta property="og:title"       content="Gallery — LuxeLocs"/>
+  <meta property="og:description" content="Browse our work — dreadlock installations, starter locs, braids, goddess locs & more from our studio in Lae, PNG."/>
+  <meta property="og:image"       content="/images/logo.png"/>
+  <meta property="og:url"         content="https://yourdomain.com/gallery"/>
+  <meta property="og:type"        content="website"/>
+  <meta name="twitter:card"       content="summary_large_image"/>
+  <meta name="twitter:title"      content="Gallery — LuxeLocs"/>
+  <meta name="twitter:description" content="Real work from LuxeLocs studio in Lae, PNG."/>
+  <meta name="twitter:image"      content="/images/logo.png"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="icon" type="image/png" href="/images/logo.png"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo">
+        <img src="/images/logo.png" alt="LuxeLocs" class="nav-logo-img"/>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/gallery" class="active">Gallery</a></li>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="/book">Book Now</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our <span>Gallery</span></h1>
+      <p>Real work. Real clients. Real results.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section">
+    <div class="container" id="galleryContainer">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading gallery...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&#10005;</button>
+    <button class="lightbox-prev"  id="lightboxPrev"  aria-label="Previous">&#8249;</button>
+    <button class="lightbox-next"  id="lightboxNext"  aria-label="Next">&#8250;</button>
+    <div class="lightbox-media"    id="lightboxMedia"></div>
+    <p class="lightbox-caption"    id="lightboxCaption"></p>
+    <p class="lightbox-counter"    id="lightboxCounter"></p>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Love What You <span class="gold-text">See?</span></h2>
+      <p>Book your appointment today and get your own stunning look.</p>
+      <a href="https://wa.me/67582450099?text=Hello%20LuxeLocs%2C%20I%20would%20like%20to%20book%20an%20appointment."
+         target="_blank" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Book on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/images/logo.png" alt="LuxeLocs" style="height:60px;width:auto;margin-bottom:12px;"/>
+          <p>Luxury Locs. Timeless Style.<br/>Confident You.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/book">Book Now</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>
+            📍 4-Mile, Lae, PNG<br/>
+            📞 +675 8245 0099<br/>
+            🕐 Mon–Sat: 9AM – 6PM<br/>
+            📅 Sun: By appointment
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> LuxeLocs. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .loading-state { text-align:center; padding:80px 20px; color:#888; }
+    .spinner {
+      width:36px; height:36px;
+      border:3px solid #2a2a2a; border-top-color:#c9a84c;
+      border-radius:50%; animation:spin 0.8s linear infinite;
+      margin:0 auto 16px;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .gallery-section { margin-bottom:56px; }
+    .gallery-section-header { margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid #2a2a2a; }
+    .gallery-section-header h2 { font-size:1.4rem; font-weight:700; color:#fff; }
+    .gallery-section-header h2 span { color:#c9a84c; }
+    .gallery-section-header p { color:#888; font-size:0.85rem; margin-top:4px; }
+    .gallery-section-header .media-count { font-size:0.75rem; color:#555; margin-top:2px; }
+
+    .pub-gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+      gap:12px;
+    }
+
+    .pub-gallery-item {
+      position:relative; border-radius:10px; overflow:hidden;
+      background:#111; aspect-ratio:1; cursor:pointer;
+    }
+
+    .pub-gallery-item img,
+    .pub-gallery-item video {
+      width:100%; height:100%; object-fit:cover; display:block;
+      opacity:0; transition:opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .pub-gallery-item img.loaded,
+    .pub-gallery-item video.loaded { opacity:1; }
+
+    .pub-gallery-item:hover img.loaded,
+    .pub-gallery-item:hover video.loaded { transform:scale(1.04); }
+
+    .img-skeleton {
+      position:absolute; inset:0;
+      background:linear-gradient(90deg,#1a1a1a 25%,#2a2a2a 50%,#1a1a1a 75%);
+      background-size:200% 100%;
+      animation:skeleton-sweep 1.4s infinite;
+      border-radius:10px; transition:opacity 0.3s ease;
+    }
+    .img-skeleton.hide { opacity:0; pointer-events:none; }
+    @keyframes skeleton-sweep {
+      0%   { background-position:200% 0; }
+      100% { background-position:-200% 0; }
+    }
+
+    .video-badge {
+      position:absolute; top:8px; left:8px;
+      background:rgba(0,0,0,0.7); color:#fff;
+      font-size:0.7rem; padding:3px 8px;
+      border-radius:99px; pointer-events:none; z-index:2;
+    }
+
+    .pub-gallery-item .item-caption {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent,rgba(0,0,0,0.75));
+      color:#fff; font-size:0.78rem; padding:20px 10px 10px;
+      opacity:0; transition:opacity 0.2s; z-index:2;
+    }
+    .pub-gallery-item:hover .item-caption { opacity:1; }
+
+    .gallery-empty-state { text-align:center; padding:80px 20px; color:#555; }
+    .gallery-empty-state .empty-icon { font-size:3rem; margin-bottom:16px; }
+    .gallery-empty-state h3 { color:#888; margin-bottom:8px; }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,0.95); z-index:9999;
+      align-items:center; justify-content:center;
+      flex-direction:column; padding:20px;
+    }
+    .lightbox-overlay.open { display:flex; }
+
+    .lightbox-close {
+      position:absolute; top:20px; right:24px;
+      background:none; border:none; color:#fff;
+      font-size:1.8rem; cursor:pointer;
+      opacity:0.7; transition:opacity 0.2s; z-index:10000;
+    }
+    .lightbox-close:hover { opacity:1; }
+
+    .lightbox-prev,
+    .lightbox-next {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff; font-size:2.4rem; line-height:1;
+      width:52px; height:52px; border-radius:50%;
+      cursor:pointer; display:flex;
+      align-items:center; justify-content:center;
+      transition:background 0.2s, opacity 0.2s;
+      z-index:10000; user-select:none;
+    }
+    .lightbox-prev { left:16px; }
+    .lightbox-next { right:16px; }
+    .lightbox-prev:hover,
+    .lightbox-next:hover { background:rgba(201,168,76,0.3); border-color:#c9a84c; }
+    .lightbox-prev.hidden,
+    .lightbox-next.hidden { opacity:0; pointer-events:none; }
+
+    .lightbox-media {
+      max-width:90vw; max-height:80vh;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .lightbox-media img {
+      max-width:90vw; max-height:80vh;
+      border-radius:8px; object-fit:contain;
+    }
+    .lightbox-media video {
+      max-width:90vw; max-height:80vh; border-radius:8px;
+    }
+    .lightbox-caption { color:#aaa; font-size:0.875rem; margin-top:16px; text-align:center; }
+    .lightbox-counter { color:#555; font-size:0.775rem; margin-top:6px; text-align:center; }
+  </style>
+
+  <script src="/js/main.js"></script>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+  <script>
+    let allMedia   = [];
+    let currentIdx = 0;
+
+    async function loadGallery() {
+      const container = document.getElementById('galleryContainer');
+      try {
+        const res      = await fetch('/api/gallery/sections');
+        const sections = await res.json();
+
+        if (!sections.length) {
+          container.innerHTML = `
+            <div class="gallery-empty-state">
+              <div class="empty-icon">📷</div>
+              <h3>Gallery Coming Soon</h3>
+              <p>We're uploading our latest work. Check back soon!</p>
+              <a href="https://wa.me/67582450099?text=Hello%20LuxeLocs%2C%20I%20would%20like%20to%20see%20examples%20of%20your%20work."
+                 target="_blank" class="btn btn-outline" style="margin-top:20px;">
+                Ask to See Our Work
+              </a>
+            </div>`;
+          return;
+        }
+
+        const mediaResults = await Promise.all(
+          sections.map(sec =>
+            fetch('/api/gallery/sections/' + sec.id + '/media').then(r => r.json())
+          )
+        );
+
+        allMedia = [];
+        mediaResults.forEach(media => {
+          media.forEach(item => {
+            allMedia.push({
+              src:     '/uploads/' + item.filename,
+              isVideo: item.media_type === 'video',
+              caption: item.caption || ''
+            });
+          });
+        });
+
+        let globalIdx = 0;
+        let html = '';
+
+        sections.forEach(function(sec, i) {
+          const media = mediaResults[i];
+          if (!media.length) return;
+
+          const items = media.map(function(item) {
+            const idx         = globalIdx++;
+            const isVideo     = item.media_type === 'video';
+            const src         = '/uploads/' + item.filename;
+            const caption     = item.caption || '';
+            const skelId      = 'skel-' + idx;
+
+            if (isVideo) {
+              return '<div class="pub-gallery-item" onclick="openLightbox(' + idx + ')">' +
+                '<div class="img-skeleton" id="' + skelId + '"></div>' +
+                '<video src="' + src + '" muted playsinline preload="metadata" onloadeddata="revealMedia(this,\'' + skelId + '\')"></video>' +
+                '<span class="video-badge">&#9654; Video</span>' +
+                (caption ? '<div class="item-caption">' + caption + '</div>' : '') +
+                '</div>';
+            } else {
+              return '<div class="pub-gallery-item" onclick="openLightbox(' + idx + ')">' +
+                '<div class="img-skeleton" id="' + skelId + '"></div>' +
+                '<img src="' + src + '" alt="' + caption.replace(/"/g,'&quot;') + '" loading="lazy"' +
+                ' onload="revealMedia(this,\'' + skelId + '\')"' +
+                ' onerror="revealMedia(this,\'' + skelId + '\')"/>' +
+                (caption ? '<div class="item-caption">' + caption + '</div>' : '') +
+                '</div>';
+            }
+          }).join('');
+
+          html += '<div class="gallery-section">' +
+            '<div class="gallery-section-header">' +
+            '<h2><span>' + sec.name + '</span></h2>' +
+            (sec.description ? '<p>' + sec.description + '</p>' : '') +
+            '<div class="media-count">' + media.length + ' item' + (media.length !== 1 ? 's' : '') + '</div>' +
+            '</div>' +
+            '<div class="pub-gallery-grid">' + items + '</div>' +
+            '</div>';
+        });
+
+        container.innerHTML = html || '<div class="gallery-empty-state"><div class="empty-icon">📷</div><h3>Gallery Coming Soon</h3><p>We\'re uploading our latest work. Check back soon!</p></div>';
+
+      } catch (err) {
+        container.innerHTML = '<div class="gallery-empty-state"><p>Failed to load gallery. Please refresh the page.</p></div>';
+        console.error('Gallery error:', err);
+      }
+    }
+
+    function revealMedia(el, skelId) {
+      el.classList.add('loaded');
+      var skel = document.getElementById(skelId);
+      if (skel) skel.classList.add('hide');
+    }
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      renderLightbox();
+      document.getElementById('lightboxOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightbox() {
+      var item    = allMedia[currentIdx];
+      var media   = document.getElementById('lightboxMedia');
+      var cap     = document.getElementById('lightboxCaption');
+      var counter = document.getElementById('lightboxCounter');
+      var prev    = document.getElementById('lightboxPrev');
+      var next    = document.getElementById('lightboxNext');
+
+      var oldVideo = media.querySelector('video');
+      if (oldVideo) { oldVideo.pause(); oldVideo.src = ''; }
+
+      if (item.isVideo) {
+        media.innerHTML = '<video src="' + item.src + '" controls autoplay style="max-width:90vw;max-height:80vh;border-radius:8px;"></video>';
+      } else {
+        media.innerHTML = '<img src="' + item.src + '" alt="' + item.caption.replace(/"/g,'&quot;') + '" style="max-width:90vw;max-height:80vh;border-radius:8px;object-fit:contain;"/>';
+      }
+
+      cap.textContent     = item.caption;
+      counter.textContent = (currentIdx + 1) + ' / ' + allMedia.length;
+      prev.classList.toggle('hidden', currentIdx === 0);
+      next.classList.toggle('hidden', currentIdx === allMedia.length - 1);
+    }
+
+    function closeLightbox() {
+      var overlay  = document.getElementById('lightboxOverlay');
+      var media    = document.getElementById('lightboxMedia');
+      var oldVideo = media.querySelector('video');
+      if (oldVideo) { oldVideo.pause(); oldVideo.src = ''; }
+      media.innerHTML = '';
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function prevItem() { if (currentIdx > 0) { currentIdx--; renderLightbox(); } }
+    function nextItem() { if (currentIdx < allMedia.length - 1) { currentIdx++; renderLightbox(); } }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', prevItem);
+    document.getElementById('lightboxNext').addEventListener('click', nextItem);
+
+    document.getElementById('lightboxOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('lightboxOverlay').classList.contains('open')) return;
+      if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'ArrowLeft')  prevItem();
+      if (e.key === 'ArrowRight') nextItem();
+    });
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+
+    document.getElementById('lightboxOverlay').addEventListener('touchstart', function(e) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.getElementById('lightboxOverlay').addEventListener('touchend', function(e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        if (dx < 0) nextItem();
+        else        prevItem();
+      }
+    }, { passive: true });
+
+    loadGallery();
+  </script>
+
+</body>
+</html>
